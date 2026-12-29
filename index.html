@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prana Purr | Sphynx Chile</title>
+  <style>
+    :root {
+      --bg-dark: #0f1115;
+      --bg-surface: #171a21;
+      --bg-card: #1f242d;
+      --text-primary: #f5f7fa;
+      --text-secondary: #b0b8c4;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --border: #2a313d;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background-color: var(--bg-dark); color: var(--text-primary); }
+    body { font-family: system-ui, -apple-system, sans-serif; background-color: var(--bg-dark); color: var(--text-primary); line-height: 1.6; display: flex; flex-direction: column; min-height: 100vh; }
+    header { background-color: rgba(15, 17, 21, 0.94); border-bottom: 1px solid var(--border); padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; backdrop-filter: blur(8px); }
+    .brand { font-weight: 700; font-size: 1.25rem; color: var(--text-primary); text-decoration: none; }
+    nav { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+    nav a { color: var(--text-secondary); text-decoration: none; font-size: 0.95font-weight: 500; transition: color 0.2s; }
+    nav a:hover { color: var(--text-primary); }
+    main { flex: 1; }
+    .hero { text-align: center; padding: 3rem 1.5rem 3.5rem; border-bottom: 1px solid var(--border); }
+    .hero-inner { max-width: 920px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 1.5rem; }
+    .hero h1 { font-size: clamp(2.25rem, 5vw, 3.5rem); font-weight: 800; color: var(--text-primary); }
+    .hero p { font-size: clamp(1rem, 2.2vw, 1.2rem); color: var(--text-secondary); max-width: 680px; }
+    .btn { display: inline-block; background-color: var(--accent); color: #fff; padding: 0.85rem 1.75rem; border-radius: 8px; text-decoration: none; font-weight: 600; transition: background-color 0.2s; }
+    .btn:hover { background-color: var(--accent-hover); }
+    section { max-width: 1100px; margin: 0 auto; padding: 3rem 1.5rem; }
+    h2 { font-size: 2rem; margin-bottom: 1rem; color: var(--text-primary); }
+    p { margin-bottom: 1rem; color: var(--text-secondary); }
+    footer { border-top: 1px solid var(--border); padding: 2rem; text-align: center; color: var(--text-secondary); font-size: 0.9rem; background-color: var(--bg-surface); }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="#" class="brand">Prana Purr | Sphynx Chile</a>
+    <nav>
+      <a href="#esencia">Nosotros</a>
+      <a href="#raza">La Raza</a>
+      <a href="#felinos">Felinos</a>
+      <a href="#alianzas">Alianzas</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <h1>Prana Purr | Sphynx Chile</h1>
+        <p>Crianza ética y venta de gatos exóticos con linaje certificado y acompañamiento integral.</p>
+        <a href="https://wa.me/" class="btn">Consultar por WhatsApp</a>
+      </div>
+    </section>
+    <section id="esencia">
+      <h2>Nuestra Esencia</h2>
+      <p>En Prana Purr nos especializamos en la crianza ética y venta de gatos exóticos en Chile, con foco en la noble y fascinante raza Sphynx. Cada uno de nuestros gatitos nace y crece en un ambiente familiar, rodeado de calma, estimulación temprana y cuidados veterinarios de primer nivel.</p>
+    </section>
+    <section id="raza">
+      <h2>Conoce al Sphynx</h2>
+      <p>El gato Sphynx se distingue por su piel aterciopelada, grandes orejas triangulares y ojos expresivos. Es un felino sumamente inteligente, curioso, atlético y de una lealtad casi canina.</p>
+      <p><strong>Entrega Responsable:</strong> Cada ejemplar se entrega con microchip, vacunas al día, desparasitación y garantía de salud.</p>
+    </section>
+  </main>
+  <footer>
+    <p>© Prana Purr | Sphynx Chile. Todos los derechos reservados.</p>
+    <p>Desarrollado por Agustín Bagnara</p>
+  </footer>
+</body>
+</html>
