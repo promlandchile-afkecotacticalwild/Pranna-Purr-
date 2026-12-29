@@ -1,0 +1,336 @@
+```html
+<!DOCTYPE html>
+<html lang="es-CL" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prana Purr | Sphynx Chile - Venta de Gatos Exóticos</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Playfair Display para un toque editorial de lujo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        prana: {
+                            cream: '#FDF8F5',
+                            blush: '#F6E4E1',
+                            rose: '#E8C5C8',
+                            lavender: '#ECE6F5',
+                            mint: '#E3F2EC',
+                            sage: '#B8D8CA',
+                            mauve: '#6E505C',
+                            charcoal: '#2E262B',
+                            accent: '#C48A94'
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 30px -10px rgba(110, 80, 92, 0.12)',
+                        'glow': '0 12px 35px -8px rgba(196, 138, 148, 0.35)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Micro-animaciones y estilos personalizados */
+        body {
+            background-color: #FDF8F5;
+            color: #2E262B;
+            overflow-x: hidden;
+        }
+
+        /* Animación de entrada por scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Transición suave de acordeón FAQ */
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, opacity 0.4s ease;
+            opacity: 0;
+        }
+        .faq-item.open .faq-content {
+            max-height: 400px;
+            opacity: 1;
+        }
+        .faq-item.open .faq-icon {
+            transform: rotate(180deg);
+        }
+        .faq-icon {
+            transition: transform 0.3s ease;
+        }
+
+        /* Glassmorphism sutil para barra fija y tarjetas */
+        .glass-nav {
+            background: rgba(253, 248, 245, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(232, 197, 200, 0.45);
+        }
+
+        .glass-hero-card {
+            background: rgba(46, 38, 43, 0.42);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        /* Animación flotante suave */
+        @keyframes floatSoft {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-float {
+            animation: floatSoft 4s ease-in-out infinite;
+        }
+
+        /* Scrollbar personalizada */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FDF8F5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #E8C5C8;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #C48A94;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-prana-rose selection:text-prana-charcoal">
+
+    <!-- ==========================================
+         NAVEGACIÓN FIJA (STICKY NAVBAR)
+         ========================================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 glass-nav transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo compacto -->
+                <a href="#inicio" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-full bg-prana-blush border-2 border-white/80 flex items-center justify-center shadow-lg overflow-hidden group-hover:scale-105 transition-transform">
+                        <img
+                            src="1000000000_2.png"
+                            onerror="this.src='https://placehold.co/120x120/F6E4E1/6E505C?text=PP'"
+                            alt="Logo oficial Prana Purr"
+                            class="w-full h-full object-cover rounded-full"
+                        />
+                    </div>
+                    <div class="leading-tight">
+                        <span class="font-serif font-bold text-lg text-prana-charcoal block">Prana Purr</span>
+                        <span class="text-[11px] uppercase tracking-[0.2em] text-prana-mauve font-medium">Sphynx Chile</span>
+                    </div>
+                </a>
+
+                <!-- Enlaces Desktop -->
+                <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-prana-mauve">
+                    <a href="#nosotros" class="hover:text-prana-charcoal transition-colors">Nosotros</a>
+                    <a href="#raza" class="hover:text-prana-charcoal transition-colors">La Raza</a>
+                    <a href="#catalogo" class="hover:text-prana-charcoal transition-colors">Felinos</a>
+                    <a href="#alianzas" class="hover:text-prana-charcoal transition-colors">Alianzas</a>
+                    <a href="#galeria" class="hover:text-prana-charcoal transition-colors">Galería</a>
+                    <a href="#faq" class="hover:text-prana-charcoal transition-colors">FAQ</a>
+                    <a href="#testimonios" class="hover:text-prana-charcoal transition-colors">Testimonios</a>
+                    <a href="#emergencia" class="text-rose-600 hover:text-rose-700 font-semibold flex items-center gap-1.5">
+                        <i class="fa-solid fa-kit-medical text-xs"></i> Emergencia
+                    </a>
+                </nav>
+
+                <!-- Botón Acceso Rápido + Menú Móvil -->
+                <div class="flex items-center gap-3">
+                    <button onclick="PranaAI.toggleModal()" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-prana-lavender hover:bg-prana-blush text-prana-charcoal text-sm font-semibold border border-prana-rose/60 transition-all shadow-sm hover:shadow-md">
+                        <i class="fa-solid fa-sparkles text-prana-accent"></i>
+                        <span>Teclado IA</span>
+                    </button>
+                    <a href="#" data-wa-link="general" target="_blank" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition-all shadow-sm hover:shadow-md">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span class="hidden sm:inline">WhatsApp</span>
+                    </a>
+                    <button id="mobileMenuBtn" class="lg:hidden p-2.5 rounded-xl bg-prana-blush text-prana-charcoal" aria-label="Abrir menú">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Móvil Desplegable -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-prana-cream border-t border-prana-rose/40 px-4 pt-3 pb-5 space-y-2 shadow-lg">
+            <a href="#nosotros" class="block px-4 py-2.5 rounded-xl hover:bg-prana-blush text-sm font-medium">Nosotros</a>
+            <a href="#raza" class="block px-4 py-2.5 rounded-xl hover:bg-prana-blush text-sm font-medium">La Raza y Entrega</a>
+            <a href="#catalogo" class="block px-4 py-2.5 rounded-xl hover:bg-prana-blush text-sm font-medium">Tipos de Felinos</a>
+            <a href="#alianzas" class="block px-4 py-2.5 rounded-xl hover:bg-prana-blush text-sm font-medium">Alianzas y Sponsors</a>
+            <a href="#galeria" class="block px-4 py-2.5 rounded-xl hover:bg-prana-blush text-sm font-medium">Galería Instagram</a>
+            <a href="#faq" class="block px-4 py-2.5 rounded-xl hover:bg-prana-blush text-sm font-medium">Preguntas Frecuentes</a>
+            <a href="#testimonios" class="block px-4 py-2.5 rounded-xl hover:bg-prana-blush text-sm font-medium">Testimonios</a>
+            <a href="#emergencia" class="block px-4 py-2.5 rounded-xl bg-rose-50 text-rose-700 text-sm font-semibold">Emergencias</a>
+            <button onclick="PranaAI.toggleModal()" class="w-full text-left px-4 py-2.5 rounded-xl bg-prana-lavender text-prana-charcoal text-sm font-semibold flex items-center gap-2">
+                <i class="fa-solid fa-sparkles text-prana-accent"></i> Abrir Teclado IA
+            </button>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         1. PORTADA (HERO) - TODO DENTRO DE LA IMAGEN
+         ========================================== -->
+    <section id="inicio" class="relative w-full min-h-[92vh] pt-20 flex items-center justify-center overflow-hidden">
+        <!-- Imagen de fondo principal de gato Sphynx -->
+        <img
+            src="https://images.unsplash.com/photo-1583083527882-4bee9aba2eea?auto=format&fit=crop&w=1920&q=85"
+            onerror="this.src='https://placehold.co/1920x1080/F6E4E1/6E505C?text=Prana+Purr+%7C+Sphynx+Chile'"
+            alt="Gato Sphynx Exótico Prana Purr Chile"
+            class="absolute inset-0 w-full h-full object-cover object-center scale-105"
+        />
+        <!-- Overlay degradado suave para legibilidad -->
+        <div class="absolute inset-0 bg-gradient-to-b from-prana-charcoal/55 via-prana-charcoal/35 to-prana-cream"></div>
+
+        <!-- Logo oficial inserto en el lado superior izquierdo dentro de la imagen de portada -->
+        <div class="absolute top-24 left-4 sm:top-28 sm:left-8 z-20">
+            <img
+                src="1000000000_2.png"
+                onerror="this.src='https://placehold.co/200x200/F6E4E1/6E505C?text=Prana+Purr'"
+                alt="Logo oficial Prana Purr | Sphynx Chile"
+                class="w-20 h-20 sm:w-28 sm:h-28 md:w-32 md:h-32 rounded-full object-cover shadow-lg border-2 border-white/80 hover:scale-105 transition-transform duration-300"
+            />
+        </div>
+
+        <!-- Contenido superpuesto DENTRO de la imagen -->
+        <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center py-12">
+            <div class="glass-hero-card rounded-[2.5rem] p-8 sm:p-12 md:p-14 shadow-2xl animate-float">
+                <!-- Etiqueta superior -->
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-prana-blush/90 text-prana-charcoal text-xs font-semibold tracking-widest uppercase mb-4 shadow-sm">
+                    <i class="fa-solid fa-crown text-prana-accent"></i>
+                    Crianza Ética &amp; Exclusiva
+                </div>
+
+                <!-- Nombre de la empresa -->
+                <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold text-white tracking-tight drop-shadow-md mb-3">
+                    Prana Purr <span class="text-prana-rose font-light">|</span> Sphynx Chile
+                </h1>
+
+                <!-- Título sobre venta de Gatos Exóticos -->
+                <p class="text-lg sm:text-2xl text-prana-cream/95 font-light tracking-wide max-w-2xl mx-auto mb-8">
+                    Venta de <strong class="font-semibold text-prana-blush">Gatos Exóticos</strong> con linaje certificado, entrega responsable y acompañamiento integral.
+                </p>
+
+                <!-- Botones Hero -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#catalogo" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-prana-blush hover:bg-white text-prana-charcoal font-semibold text-sm sm:text-base transition-all shadow-lg hover:scale-105">
+                        Ver Felinos Disponibles
+                    </a>
+                    <a href="#" data-wa-link="reserva" target="_blank" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-emerald-600/95 hover:bg-emerald-600 text-white font-semibold text-sm sm:text-base transition-all shadow-lg flex items-center justify-center gap-2 hover:scale-105">
+                        <i class="fa-brands fa-whatsapp text-lg"></i> Consultar por WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         2. PRESENTACIÓN (FUERA Y DEBAJO DE LA IMAGEN)
+         ========================================== -->
+    <section id="nosotros" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto reveal">
+        <div class="bg-white rounded-[2.5rem] p-8 sm:p-12 md:p-16 shadow-soft border border-prana-blush text-center relative overflow-hidden">
+            <div class="absolute -top-12 -right-12 w-40 h-40 rounded-full bg-prana-lavender/60 blur-2xl pointer-events-none"></div>
+            <div class="absolute -bottom-12 -left-12 w-40 h-40 rounded-full bg-prana-mint/70 blur-2xl pointer-events-none"></div>
+
+            <span class="text-xs uppercase tracking-[0.25em] text-prana-accent font-semibold block mb-3">Nuestra Esencia</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-prana-charcoal mb-6">
+                Bienvenidos a Prana Purr | Sphynx Chile
+            </h2>
+            <p class="text-base sm:text-lg text-prana-mauve leading-relaxed max-w-3xl mx-auto">
+                En <strong>Prana Purr</strong> nos especializamos en la crianza ética y venta de <strong>gatos exóticos</strong> en Chile, con foco en la noble y fascinante raza <strong>Sphynx</strong>. Cada uno de nuestros gatitos nace y crece en un ambiente familiar, rodeado de calma, estimulación temprana y cuidados veterinarios de primer nivel. Nuestro propósito es unir a cada felino con una familia consciente que valore su naturaleza afectuosa, elegante y única.
+            </p>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         3. SOBRE LA RAZA, INSERCIÓN Y ENTREGA
+         ========================================== -->
+    <section id="raza" class="py-12 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+            <span class="text-xs uppercase tracking-[0.25em] text-prana-accent font-semibold block mb-2">Conoce al Sphynx</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-prana-charcoal">
+                Una raza extraordinaria en cada detalle
+            </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Tarjeta 1: Descripción de la raza -->
+            <div class="bg-prana-blush/50 rounded-3xl p-8 border border-prana-rose/50 shadow-soft hover:-translate-y-1 transition-transform reveal">
+                <div class="w-14 h-14 rounded-2xl bg-white text-prana-mauve flex items-center justify-center text-2xl shadow-sm mb-6">
+                    <i class="fa-solid fa-cat"></i>
+                </div>
+                <h3 class="font-serif text-2xl font-bold text-prana-charcoal mb-4">¿Cómo es la raza Sphynx?</h3>
+                <p class="text-prana-mauve text-sm sm:text-base leading-relaxed">
+                    El gato Sphynx se distingue por su piel aterciopelada (con un fino vello imperceptible similar al durazno), grandes orejas triangulares y ojos expresivos. Es un felino sumamente inteligente, curioso, atlético y de una lealtad casi canina hacia sus humanos.
+                </p>
+            </div>
+
+            <!-- Tarjeta 2: Inserción en el nuevo hogar vs gatos comunes -->
+            <div class="bg-prana-lavender/60 rounded-3xl p-8 border border-purple-200/60 shadow-soft hover:-translate-y-1 transition-transform reveal">
+                <div class="w-14 h-14 rounded-2xl bg-white text-prana-mauve flex items-center justify-center text-2xl shadow-sm mb-6">
+                    <i class="fa-solid fa-heart-pulse"></i>
+                </div>
+                <h3 class="font-serif text-2xl font-bold text-prana-charcoal mb-4">Inserción y Diferencias</h3>
+                <ul class="space-y-3 text-prana-mauve text-sm sm:text-base">
+                    <li class="flex items-start gap-2.5">
+                        <i class="fa-solid fa-check-circle text-prana-accent mt-1"></i>
+                        <span><strong>Cuidado de la piel:</strong> A diferencia de gatos comunes, requieren baños suaves periódicos para retirar aceites naturales.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <i class="fa-solid fa-check-circle text-prana-accent mt-1"></i>
+                        <span><strong>Regulación térmica:</strong> Buscan el calor del hogar, mantas suaves y ropita en días fríos en Chile.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <i class="fa-solid fa-check-circle text-prana-accent mt-1"></i>
+                        <span><strong>Sociabilidad y afecto:</strong> Son mucho más dependientes y cariñosos; se adaptan rápido a niños y otras mascotas.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Tarjeta 3: Entrega Responsable y Garantía -->
+            <div class="bg-prana-mint/70 rounded-3xl p-8 border border-prana-sage/70 shadow-soft hover:-translate-y-1 transition-transform reveal">
+                <div class="w-14 h-14 rounded-2xl bg-white text-emerald-700 flex items-center justify-center text-2xl shadow-sm mb-6">
+                    <i class="fa-solid fa-shield-cat"></i>
+                </div>
+                <h3 class="font-serif text-2xl font-bold text-prana-charcoal mb-4">Entrega Certificada</h3>
+                <p class="text-prana-mauve text-sm mb-4">Cada felino se entrega listo para su nuevo hogar con respaldo total:</p>
+                <ul class="space-y-2.5 text-prana-charcoal text-sm sm:text-base font-medium">
+                    <li class="flex items-center gap-2.5">
+                        <span class="w-6 h-6 rounded-full bg-white flex items-center justify-center text-emerald-600 text-xs"><i class="fa-solid fa-microchip"></i></span>
+                        Microchip de identificación implantado
+                    </li>
+                    <li class="flex items-center gap-2.5">
+                        <span class="w-6 h-6 rounded-full bg-white flex items-center justify-center text-emerald-600 text-xs"><i class="fa-solid fa-syringe"></i></span>
+                        Vacunas al día con carnet sanitario
+                    </li>
+                    <li class="flex items-center gap-2.5">
+                        <span class="w-6 h-6 rounded-full bg-white flex items-center justify-center text-emerald-600 text-xs"><i class="fa-solid fa-capsules"></i></span>
+                        Desparasitación interna y externa
+                    </li>
+                    <li class="flex items-center gap-2.5">
+                        <span class="w-6 h-6 rounded-full bg-white flex items-center justify-center text-emerald-600 text-xs"><i class="fa-solid fa-stethoscope"></i></span>
+            
