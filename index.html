@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cajas René Gómez | Compra y Venta de Cajas Recicladas</title>
+  <meta name="description" content="Compra y venta de cajas de cartón recicladas en San Joaquín, Santiago. Soluciones prácticas, económicas y sostenibles para empresas y particulares.">
+
+  <!-- Open Graph / WhatsApp Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CL">
+  <meta property="og:title" content="Cajas René Gómez | Compra y Venta de Cajas Recicladas">
+  <meta property="og:description" content="Compramos excedentes de embalaje y vendemos cajas recicladas seleccionadas en San Joaquín, Santiago.">
+  <meta property="og:image" content="Rene_Gomez.jpg">
+
+  <!-- Schema.org LocalBusiness (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Cajas René Gómez",
+    "description": "Compra y venta de cajas de cartón recicladas, selección y enfajado en bodega en San Joaquín, Santiago.",
+    "telephone": "+5625124451",
+    "image": "logo.png",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Calle Alcalde Pedro Alarcón 425",
+      "addressLocality": "San Joaquín",
+      "addressRegion": "Región Metropolitana",
+      "addressCountry": "CL"
+    },
+    "areaServed": {
+      "@type": "City",
+      "name": "Santiago"
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-alt: #f8fafc;
+      --card: #ffffff;
+      --card-soft: #f1f5f9;
+      --border: rgba(54, 65, 83, 0.14);
+      --border-strong: rgba(54, 65, 83, 0.24);
+      --text: #364153;
+      --text-soft: #4b5563;
+      --muted: #64748b;
+      --graphite: #3b4252;
+      --graphite-dark: #1e293b;
+      --accent: #b88e20;
+      --accent-dark: #8a6814;
+      --accent-soft: rgba(184, 142, 32, 0.10);
+      --kraft: #efe5d8;
+      --eco: #15803d;
+      --eco-soft: rgba(21, 128, 61, 0.08);
+      --shadow-sm: 0 4px 12px rgba(30, 41, 59, 0.05);
+      --shadow-md: 0 12px 28px rgba(30, 41, 59, 0.08);
+      --radius: 12px;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; }
+    .container { width: min(1160px, 92%); margin: 0 auto; }
+
+    /* Topbar */
+    .topbar {
+      background-color: var(--bg-alt);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--text-soft);
+    }
+    .topbar-inner {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 8px 0; gap: 12px; flex-wrap: wrap;
+    }
+    .topbar-item { display: inline-flex; align-items: center; gap: 8px; }
+    .topbar-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background-color: var(--eco); display: inline-block;
+    }
+    .topbar a { color: var(--graphite-dark); text-decoration: none; font-weight: 700; }
+    .topbar a:hover { color: var(--accent-dark); text-decoration: underline; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background-color: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 0; gap: 16px; flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 12px;
+      text-decoration: none; color: var(--graphite-dark);
+    }
+    .brand img { height: 46px; width: auto; border-radius: 8px; object-fit: contain; }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+    .brand-name { font-size: 1.18rem; font-weight: 800; color: var(--graphite-dark); }
+    .brand-sub { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-top: 2px; }
+
+    .nav-links { display: flex; align-items: center; gap: 20px; list-style: none; }
+    .nav-links a {
+      text-decoration: none; font-size: 0.94rem; font-weight: 600;
+      color: var(--text-soft); transition: color 0.2s ease;
+    }
+    .nav-links a:hover { color: var(--accent-dark); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 20px; border-radius: 8px;
+      font-size: 0.94rem; font-weight: 600; text-decoration: none;
+      cursor: pointer; border: 1px solid transparent;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background-color: var(--graphite-dark); color: #ffffff; }
+    .btn-primary:hover { background-color: var(--accent-dark); }
+    .btn-outline {
+      background-color: #ffffff; color: var(--graphite-dark);
+      border-color: var(--border-strong);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent-dark); }
+    .btn-sm { padding: 8px 14px; font-size: 0.88rem; }
+
+    /* Hero */
+    .hero {
+      padding: 58px 0 52px;
+      background-color: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 36px; align-items: center; }
+    .hero-logo { display: block; max-width: 165px; height: auto; margin-bottom: 16px; border-radius: 10px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 5px 14px; border-radius: 999px;
+      background-color: var(--eco-soft); color: var(--eco);
+      font-size: 0.82rem; font-weight: 700; margin-bottom: 16px;
+    }
+    .badge-accent { background-color: var(--kraft); color: var(--accent-dark); }
+    h1 {
+      font-size: clamp(2rem, 4vw, 2.95rem);
+      line-height: 1.15; color: var(--graphite-dark);
+      margin-bottom: 16px; letter-spacing: -0.02em;
+    }
+    .hero-lead { font-size: 1.06rem; color: var(--text-soft); max-width: 580px; margin-bottom: 24px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
+    .trust-list { display: flex; flex-wrap: wrap; gap: 16px; list-style: none; font-size: 0.9rem; color: var(--muted); font-weight: 500; }
+    .trust-list li::before { content: "✓ "; color: var(--eco); font-weight: 700; }
+
+    .hero-card {
+      background-color: var(--bg-alt); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 26px; box-shadow: var(--shadow-sm);
+    }
+    .hero-card h2 { font-size: 1.15rem; color: var(--graphite-dark); margin-bottom: 16px; }
+    .info-row { padding: 12px 0; border-top: 1px solid var(--border); }
+    .info-row:first-of-type { border-top: none; padding-top: 0; }
+    .info-label { display: block; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; }
+    .info-value { font-size: 0.98rem; font-weight: 700; color: var(--graphite-dark); }
+
+    /* Sections */
+    section { padding: 62px 0; }
+    .section-alt { background-color: var(--bg-alt); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .eyebrow { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent-dark); margin-bottom: 6px; }
+    .section-title { font-size: clamp(1.6rem, 3vw, 2.1rem); color: var(--graphite-dark); margin-bottom: 10px; }
+    .section-subtitle { color: var(--text-soft); max-width: 720px; margin-bottom: 24px; font-size: 1rem; }
+
+    /* Filtro por uso + Packs */
+    .toolbar-strip {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+      margin-bottom: 24px;
+    }
+    .filter-chip {
+      border: 1px solid var(--border-strong); background: #ffffff; color: var(--graphite-dark);
+      padding: 7px 14px; border-radius: 999px; font-size: 0.86rem; font-weight: 600; cursor: pointer;
+    }
+    .filter-chip.active, .filter-chip:hover {
+      background: var(--graphite-dark); color: #ffffff; border-color: var(--graphite-dark);
+    }
+    .packs-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px; margin-top: 28px;
+    }
+    .pack-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 18px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 8px;
+    }
+    .pack-card strong { color: var(--graphite-dark); font-size: 1rem; }
+    .pack-card p { font-size: 0.88rem; color: var(--text-soft); }
+
+    /* 4 pilares */
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; }
+    .card { background-color: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow-sm); }
+    .step-num { font-size: 0.85rem; font-weight: 800; color: var(--accent-dark); letter-spacing: 0.08em; margin-bottom: 8px; }
+    .card h3 { font-size: 1.08rem; color: var(--graphite-dark); margin-bottom: 8px; }
+    .card p { font-size: 0.94rem; color: var(--text-soft); }
+
+    /* Clientes tipo / Sello ecológico */
+    .segments-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px; margin-top: 22px;
+    }
+    .segment-pill {
+      background: #ffffff; border: 1px solid var(--border); border-radius: 10px;
+      padding: 14px 16px; font-size: 0.9rem; font-weight: 600; color: var(--graphite-dark);
+    }
+
+    /* Fundador */
+    .founder-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 28px; box-shadow: var(--shadow-sm); display: grid;
+      grid-template-columns: 0.9fr 1.2fr; gap: 28px; align-items: center;
+    }
+    .founder-photo img { width: 100%; max-height: 420px; object-fit: cover; border-radius: 10px; border: 1px solid var(--border); display: block; cursor: pointer; }
+    .founder-caption { font-size: 0.84rem; color: var(--muted); margin-top: 10px; text-align: center; font-weight: 600; }
+    .founder-body h2 { font-size: 1.8rem; margin-bottom: 12px; line-height: 1.2; color: var(--graphite-dark); }
+    .founder-body p { color: var(--text-soft); font-size: 0.98rem; margin-bottom: 18px; }
+    .pillars { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
+    .pillar-pill { background: var(--kraft); color: var(--accent-dark); font-size: 0.84rem; font-weight: 700; padding: 6px 14px; border-radius: 999px; }
+
+    /* Catálogo */
+    .catalog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+    .box-card {
+      background-color: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .box-card:hover { border-color: var(--accent); box-shadow: var(--shadow-md); }
+    .photo-stage {
+      position: relative; aspect-ratio: 4 / 3; background-color: var(--card-soft);
+      border-bottom: 1px solid var(--border); display: flex; flex-direction: column;
+      align-items: center; justify-content: center; padding: 16px; text-align: center; cursor: pointer;
+    }
+    .ref-badge {
+      position: absolute; top: 10px; left: 10px; background-color: #ffffff; border: 1px solid var(--border);
+      color: var(--graphite-dark); font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 6px; letter-spacing: 0.06em;
+    }
+    .photo-placeholder-title { font-weight: 700; font-size: 0.9rem; color: var(--graphite-dark); }
+    .photo-placeholder-sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .photo-thumbs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 8px 12px;
+      background-color: var(--bg-alt); border-bottom: 1px solid var(--border);
+    }
+    .thumb-btn {
+      border: 1px dashed var(--border-strong); border-radius: 6px; padding: 6px 4px;
+      text-align: center; font-size: 0.72rem; font-weight: 600; color: var(--text-soft);
+      background-color: #ffffff; cursor: pointer;
+    }
+    .thumb-btn.active { border-style: solid; border-color: var(--accent-dark); color: var(--accent-dark); background: var(--kraft); }
+    .box-body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
+    .box-tag {
+      display: inline-block; align-self: flex-start; font-size: 0.72rem; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--accent-dark); background: var(--kraft);
+      font-weight: 700; padding: 3px 9px; border-radius: 6px; margin-bottom: 8px;
+    }
+    .box-tag.alt { background: var(--graphite-dark); color: #ffffff; }
+    .box-body h3 { font-size: 1.12rem; color: var(--graphite-dark); margin-bottom: 8px; }
+    .box-body p { font-size: 0.92rem; color: var(--text-soft); margin-bottom: 14px; }
+    .specs { list-style: none; border-top: 1px solid var(--border); margin-bottom: 16px; }
+    .specs li { display: flex; justify-content: space-between; gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 0.85rem; }
+    .specs span:first-child { color: var(--muted); }
+    .specs span:last-child { color: var(--graphite-dark); font-weight: 600; text-align: right; }
+    .box-body .btn { margin-top: auto; width: 100%; }
+
+    .catalog-note {
+      margin-top: 26px; background: var(--kraft); border-left: 4px solid var(--accent-dark);
+      padding: 16px 20px; border-radius: 0 var(--radius) var(--radius) 0; font-size: 0.95rem; color: var(--graphite-dark);
+    }
+
+    /* Ubicación y Cotización */
+    .split-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+    .gallery-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+    .gallery-grid img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); display: block; cursor: pointer; }
+    .map-embed { width: 100%; aspect-ratio: 16 / 9; border-radius: var(--radius); border: 1px solid var(--border); overflow: hidden; margin-bottom: 16px; background-color: var(--card-soft); }
+    .map-embed iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+
+    /* Formulario */
+    .form-card { background-color: #ffffff; border: 1px solid var(--border); border-radius: var(--radius); padding: 26px; box-shadow: var(--shadow-sm); }
+    .form-card h3 { font-size: 1.2rem; color: var(--graphite-dark); margin-bottom: 6px; }
+    .form-card > p { font-size: 0.92rem; color: var(--text-soft); margin-bottom: 18px; }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 0.86rem; font-weight: 600; color: var(--graphite-dark); margin-bottom: 5px; }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-strong);
+      font-family: inherit; font-size: 0.94rem; color: var(--graphite-dark); background-color: #ffffff;
+    }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .seller-fields {
+      background: var(--bg-alt); border: 1px solid var(--border); border-radius: 10px;
+      padding: 14px; margin-bottom: 14px; display: none;
+    }
+    .summary-box { margin-top: 18px; background: var(--bg-alt); border: 1px solid var(--accent); border-radius: 10px; padding: 18px; display: none; }
+    .summary-box h4 { font-size: 1rem; color: var(--accent-dark); margin-bottom: 8px; }
+    .summary-box pre { white-space: pre-wrap; font-family: inherit; font-size: 0.9rem; color: var(--graphite-dark); line-height: 1.5; }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 90; background: rgba(15, 23, 42, 0.82);
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-box {
+      background: #ffffff; border-radius: var(--radius); max-width: 640px; width: 100%;
+      padding: 24px; position: relative; text-align: center;
+    }
+    .lightbox-close {
+      position: absolute; top: 12px; right: 12px; border: 1px solid var(--border-strong);
+      background: #ffffff; border-radius: 8px; padding: 6px 12px; font-weight: 700; cursor: pointer;
+    }
+
+    /* Footer */
+    footer { background-color: var(--bg-alt); border-top: 1px solid var(--border); padding: 40px 0 28px; color: var(--text-soft); font-size: 0.9rem; }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 28px; margin-bottom: 24px; }
+    .footer-title { font-size: 0.94rem; font-weight: 700; color: var(--graphite-dark); margin-bottom: 10px; }
+    .footer-links { list-style: none; }
+    .footer-links li { margin-bottom: 6px; }
+    .footer-links a { text-decoration: none; color: var(--text-soft); }
+    .footer-bottom { border-top: 1px solid var(--border); padding-top: 16px; font-size: 0.82rem; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+    /* Flotantes */
+    .floating-stack { position: fixed; right: 20px; bottom: 20px; z-index: 60; display: flex; flex-direction: column; gap: 10px; align-items: flex-end; }
+    .floating-fab {
+      display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 999px;
+      font-weight: 700; font-size: 0.92rem; text-decoration: none; color: #ffffff;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+    .floating-fab--wa { background-color: #25D366; }
+    .floating-fab--top { background-color: var(--graphite-dark); padding: 10px 14px; font-size: 0.85rem; }
+
+    @media (max-width: 860px) {
+      .hero-grid, .founder-card, .split-grid, .footer-grid, .gallery-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .field-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra superior -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span class="topbar-item"><span class="topbar-dot"></span> Calle Alcalde Pedro Alarcón 425, San Joaquín, Santiago</span>
+      <span class="topbar-item">Atención directa: <a href="tel:+5625124451" data-track="telefono_topbar">(2) 5124451</a></span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <a href="#inicio" class="brand">
+        <img src="logo.png" alt="Logo Cajas René Gómez">
+        <div class="brand-text">
+          <span class="brand-name">Cajas René Gómez</span>
+          <span class="brand-sub">Compra y Venta de Cajas Recicladas</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#servicio">Compra y Venta</a></li>
+        <li><a href="#fundador">Fundador</a></li>
+        <li><a href="#catalogo">Catálogo</a></li>
+        <li><a href="#ubicacion">Ubicación</a></li>
+      </ul>
+      <a href="#cotizar" class="btn btn-primary btn-sm">Cotizar ahora</a>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <img src="portada.jpg" alt="Portada Cajas René Gómez" class="hero-logo">
+          <span class="badge">Economía Circular · Doble Ciclo de Cartón</span>
+          <h1>Compra y venta de cajas recicladas para tu negocio</h1>
+          <p class="hero-lead">
+            Damos una segunda vida al cartón corrugado en excelente estado. Compramos excedentes de embalaje y vendemos cajas recicladas seleccionadas, resistentes y listas para despachos, mudanzas y bodegaje.
+          </p>
+          <div class="hero-actions">
+            <a href="#catalogo" class="btn btn-primary">Ver modelos disponibles</a>
+            <a href="tel:+5625124451" class="btn btn-outline" data-track="telefono_hero">Llamar (2) 5124451</a>
+          </div>
+          <ul class="trust-list">
+            <li>Selección y control de calidad</li>
+            <li>Retiro directo en bodega San Joaquín</li>
+            <li>Atención a empresas y particulares</li>
+          </ul>
+        </div>
+        <aside class="hero-card">
+          <h2>Atención Comercial Directa</h2>
+          <div class="info-row">
+            <span class="info-label">Empresa</span>
+            <span class="info-value">Cajas René Gómez</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Dirección y retiro</span>
+            <span class="info-value">Calle Alcalde Pedro Alarcón 425, San Joaquín</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Horario referencial</span>
+            <span class="info-value">Lun a Vie · Consultar disponibilidad al (2) 5124451</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Teléfono</span>
+            <span class="info-value"><a href="tel:+5625124451" style="text-decoration: none;">(2) 5124451</a></span>
+          </div>
+          <div style="margin-top: 16px;">
+            <a href="#cotizar" class="btn btn-outline" style="width: 100%;">Consultar stock o vender cajas</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Cómo trabajamos + Clientes tipo -->
+    <section id="servicio" class="section-alt">
+      <div class="container">
+        <div class="eyebrow">Cómo trabajamos</div>
+        <h2 class="section-title">Soluciones sustentables en embalaje</h2>
+        <p class="section-subtitle">
+          Gestión práctica y ecológica del cartón corrugado, ofreciendo cajas recicladas confiables y un canal directo para vender tus excedentes.
+        </p>
+        <div class="grid-4">
+          <article class="card">
+            <div class="step-num">01</div>
+            <h3>Compramos tus cajas</h3>
+            <p>Adquirimos lotes de cajas de cartón corrugado en buen estado provenientes de bodegas, comercios e industrias.</p>
+          </article>
+          <article class="card">
+            <div class="step-num">02</div>
+            <h3>Clasificación y revisión</h3>
+            <p>Revisamos firmeza, solapas y limpieza para asegurar que cada caja cumpla con el soporte necesario.</p>
+          </article>
+          <article class="card">
+            <div class="step-num">03</div>
+            <h3>Venta por unidad o volumen</h3>
+            <p>Abastecemos tanto a particulares en mudanza como a empresas que buscan reducir costos de despacho.</p>
+          </article>
+          <article class="card">
+            <div class="step-num">04</div>
+            <h3>Asesoría directa</h3>
+            <p>Te ayudamos a elegir el tamaño y la resistencia adecuada según el peso y tipo de producto a embalar.</p>
+          </article>
+        </div>
+
+        <div class="segments-grid">
+          <div class="segment-pill">E-commerce y dark stores</div>
+          <div class="segment-pill">Mudanzas y hogares</div>
+          <div class="segment-pill">Bodegas y distribución</div>
+          <div class="segment-pill">Ferreterías y abarrotes</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fundador -->
+    <section id="fundador">
+      <div class="container">
+        <div class="founder-card">
+          <div class="founder-photo">
+            <img src="Rene_Gomez.jpg" alt="René Gómez en bodega - Cajas René Gómez" onclick="abrirLightbox('René Gómez en bodega', 'Revisión y enfajado directo en San Joaquín · Rene_Gomez.jpg')">
+            <p class="founder-caption">Revisión y enfajado directo en bodega · Doble ciclo de cartón</p>
+          </div>
+          <div class="founder-body">
+            <span class="badge badge-accent">Liderazgo en terreno</span>
+            <h2>Cajas René Gómez: oficio que se ve en la cancha</h2>
+            <p>
+              En <strong>Cajas René Gómez</strong> el respaldo se ve en la cancha: Don René está ahí mismo, en la bodega, tirando línea, coordinando los tiempos y supervisando de cerca a su equipo calificado mientras se separa, enfaja y protege cada lote. Esa logística afinada —con rapidez para responder, confianza de palabra y cartón con segunda vida— es lo que nos permite <strong>comprar excedentes</strong> con criterio justo y <strong>entregar cajas firmes y seleccionadas</strong> para mudanzas, e-commerce, pymes y despachos que no admiten fallas.
+            </p>
+            <div class="pillars">
+              <span class="pillar-pill">Rapidez</span>
+              <span class="pillar-pill">Confianza</span>
+              <span class="pillar-pill">Logística</span>
+            </div>
+            <div class="hero-actions" style="margin-bottom: 0;">
+              <a href="#cotizar" class="btn btn-primary">Cotizar cajas</a>
+              <button type="button" class="btn btn-outline" onclick="venderExcedentes()">Vender excedentes</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catálogo + Calculadora por uso + Packs -->
+    <section id="catalogo" class="section-alt">
+      <div class="container">
+        <div class="eyebrow">Catálogo</div>
+        <h2 class="section-title">Cuatro modelos de cajas recicladas</h2>
+        <p class="section-subtitle">
+          Filtra por uso para ubicar el modelo recomendado, alterna las vistas de detalle o haz clic en la foto para ampliar.
+        </p>
+
+        <div class="toolbar-strip" role="group" aria-label="Filtrar cajas por uso">
+          <button type="button" class="filter-chip active" data-filter="all">Todos los modelos</button>
+          <button type="button" class="filter-chip" data-filter="archivo">Archivo y liviano</button>
+          <button type="button" class="filter-chip" data-filter="mudanza">Mudanza y carga pesada</button>
+          <button type="button" class="filter-chip" data-filter="ecommerce">E-commerce</button>
+          <button type="button" class="filter-chip" data-filter="fragil">Botellas y frágiles</button>
+        </div>
+
+        <div class="catalog-grid">
+          <!-- REF 01 -->
+          <article class="box-card" data-use="archivo">
+            <div class="photo-stage" data-gallery="ref-01" onclick="abrirLightbox('REF 01 · Caja Estándar Canal Simple (A1)', document.querySelector('[data-gallery=ref-01] .photo-placeholder-title').textContent)">
+              <span class="ref-badge">REF · 01</span>
+              <div class="photo-placeholder-title">Foto principal · Estándar (A1)</div>
+              <div class="photo-placeholder-sub">Clic para ampliar · 4:3</div>
+            </div>
+            <div class="photo-thumbs">
+              <button type="button" class="thumb-btn active" onclick="cambiarVista('ref-01', 'Vista frontal · Estándar (A1)', this)">Vista frontal</button>
+              <button type="button" class="thumb-btn" onclick="cambiarVista('ref-01', 'Armado · Solapas y base', this)">Armado</button>
+              <button type="button" class="thumb-btn" onclick="cambiarVista('ref-01', 'Detalle onda · Canal C (4 mm)', this)">Detalle onda</button>
+            </div>
+            <div class="box-body">
+              <div class="box-tag">Uso diario</div>
+              <h3>Caja Estándar Canal Simple (A1)</h3>
+              <p>Ideal para despachos livianos, archivo de documentos y bodegaje general.</p>
+              <ul class="specs">
+                <li><span>Material</span><span>Cartón corrugado</span></li>
+                <li><span>Onda / Canal</span><span>Simple (Onda C, 4 mm)</span></li>
+                <li><span>Medida ejemplo</span><span>40 × 30 × 30 cm</span></li>
+                <li><span>Carga máxima</span><span>Hasta 15 kg</span></li>
+              </ul>
+              <button type="button" class="btn btn-outline btn-sm" onclick="cotizarModelo('Caja Estándar Canal Simple (A1)', '40 × 30 × 30')">Cotizar este modelo</button>
+            </div>
+          </article>
+
+          <!-- REF 02 -->
+          <article class="box-card" data-use="mudanza">
+            <div class="photo-stage" data-gallery="ref-02" onclick="abrirLightbox('REF 02 · Caja Reforzada Doble Pared', document.querySelector('[data-gallery=ref-02] .photo-placeholder-title').textContent)">
+              <span class="ref-badge">REF · 02</span>
+              <div class="photo-placeholder-title">Foto principal · Doble Pared</div>
+              <div class="photo-placeholder-sub">Clic para ampliar · 4:3</div>
+            </div>
+            <div class="photo-thumbs">
+              <button type="button" class="thumb-btn active" onclick="cambiarVista('ref-02', 'Doble onda · Canal BC (7 mm)', this)">Doble onda</button>
+              <button type="button" class="thumb-btn" onclick="cambiarVista('ref-02', 'Vista lateral · Refuerzo', this)">Vista lateral</button>
+              <button type="button" class="thumb-btn" onclick="cambiarVista('ref-02', 'Apilado · Bodega', this)">Apilado</button>
+            </div>
+            <div class="box-body">
+              <div class="box-tag alt">2X Alta resistencia</div>
+              <h3>Caja Reforzada Doble Pared</h3>
+              <p>Mayor protección para cargas pesadas, apilamiento en bodega y mudanzas exigentes.</p>
+              <ul class="specs">
+                <li><span>Material</span><span>Corrugado doble muro</span></li>
+                <li><span>Onda / Canal</span><span>Doble (Onda BC, 7 mm)</span></li>
+                <li><span>Medida ejemplo</span><span>60 × 40 × 40 cm</span></li>
+                <li><span>Carga máxima</span><span>Hasta 35 kg</span></li>
+              </ul>
+              <button type="button" class="btn btn-outline btn-sm" onclick="cotizarModelo('Caja Reforzada Doble Pared', '60 × 40 × 40')">Cotizar este modelo</button>
+            </div>
+          </article>
+
+          <!-- REF 03 -->
+          <article class="box-card" data-use="ecommerce">
+            <div class="photo-stage" data-gallery="ref-03" onclick="abrirLightbox('REF 03 · Caja Autoarmable para Envíos', document.querySelector('[data-gallery=ref-03] .photo-placeholder-title').textContent)">
+              <span class="ref-badge">REF · 03</span>
+              <div class="photo-placeholder-title">Foto principal · Autoarmable</div>
+              <div class="photo-placeholder-sub">Clic para ampliar · 4:3</div>
+            </div>
+            <div class="photo-thumbs">
+              <button type="button" class="thumb-btn active" onclick="cambiarVista('ref-03', 'Autoarmable · Microcorrugado', this)">Autoarmable</button>
+              <button type="button" class="thumb-btn" onclick="cambiarVista('ref-03', 'Tapa abatible · Cierre', this)">Tapa abatible</button>
+              <button type="button" class="thumb-btn" onclick="cambiarVista('ref-03', 'E-commerce · Despacho', this)">E-commerce</button>
+            </div>
+            <div class="box-body">
+              <div class="box-tag">Envíos y comercio</div>
+              <h3>Caja Autoarmable para Envíos</h3>
+              <p>Cierre con pestañas sin exceso de cinta. Presentación limpia para tienda online.</p>
+              <ul class="specs">
+                <li><span>Material</span><span>Microcorrugado kraft</span></li>
+                <li><span>Onda / Canal</span><span>Fina (Onda E, 1.6 mm)</span></li>
+                <li><span>Medida ejemplo</span><span>32 × 24 × 12 cm</span></li>
+                <li><span>Carga máxima</span><span>Hasta 8 kg</span></li>
+              </ul>
+              <button type="button" class="btn btn-outline btn-sm" onclick="cotizarModelo('Caja Autoarmable para Envíos', '32 × 24 × 12')">Cotizar este modelo</button>
+            </div>
+          </article>
+
+          <!-- REF 04 -->
+          <article class="box-card" data-use="fragil">
+            <div class="photo-stage" data-gallery="ref-04" onclick="abrirLightbox('REF 04 · Caja Industrial con Separadores', document.querySelector('[data-gallery=ref-04] .photo-placeholder-title').textContent)">
+              <span class="ref-badge">REF · 04</span>
+              <div class="photo-placeholder-title">Foto principal · Con Separadores</div>
+              <div class="photo-placeholder-sub">Clic para ampliar · 4:3</div>
+            </div>
+            <div class="photo-thumbs">
+              <button type="button" class="thumb-btn active" onclick="cambiarVista('ref-04', 'Separadores · A medida', this)">Separadores</button>
+              <button type="button" class="thumb-btn" onclick="cambiarVista('ref-04', 'Celdillas · Protección', this)">Celdillas</button>
+              <button type="button" class="thumb-btn" onclick="cambiarVista('ref-04', 'Frágiles · Botellas/Vidrio', this)">Frágiles</button>
+            </div>
+            <div class="box-body">
+              <div class="box-tag">Personalizada</div>
+              <h3>Caja Industrial con Separadores</h3>
+              <p>Fabricada a medida con tabiques y refuerzos para botellas, vidrio y artículos frágiles.</p>
+              <ul class="specs">
+                <li><span>Material</span><span>Según peso y uso</span></li>
+                <li><span>Onda / Canal</span><span>Simple o doble onda</span></li>
+                <li><span>Medida</span><span>A medida del cliente</span></li>
+                <li><span>Extras</span><span>Tabiques y refuerzos</span></li>
+              </ul>
+              <button type="button" class="btn btn-outline btn-sm" onclick="cotizarModelo('Caja Industrial con Separadores', 'A medida')">Cotizar este modelo</button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Packs rápidos por volumen -->
+        <div class="packs-grid">
+          <div class="pack-card">
+            <strong>Pack Mudanza 20 cajas</strong>
+            <p>Combinación sugerida de canal simple y doble pared para departamento o casa.</p>
+            <button type="button" class="btn btn-outline btn-sm" onclick="seleccionarPack('Pack Mudanza 20 cajas', 'Caja Reforzada Doble Pared', 20)">Cotizar pack</button>
+          </div>
+          <div class="pack-card">
+            <strong>Lote E-commerce 100 cajas</strong>
+            <p>Reposición periódica para tiendas online, dark stores y despachos diarios.</p>
+            <button type="button" class="btn btn-outline btn-sm" onclick="seleccionarPack('Lote E-commerce 100 cajas', 'Caja Autoarmable para Envíos', 100)">Cotizar lote</button>
+          </div>
+          <div class="pack-card">
+            <strong>Retiro de excedentes en bodega</strong>
+            <p>Evaluación directa de lotes secos, desarmados o enfajados para compra.</p>
+            <button type="button" class="btn btn-outline btn-sm" onclick="venderExcedentes()">Ofrecer lote</button>
+          </div>
+        </div>
+
+        <div class="catalog-note">
+          <strong>¿Necesita una medida distinta o pedido por volumen?</strong> Las dimensiones indicadas son referenciales. Llámenos directamente al <a href="tel:+5625124451" style="color: var(--accent-dark); font-weight: 700;">(2) 5124451</a> o use el botón <em>Cotizar este modelo</em>.
+        </div>
+      </div>
+    </section>
+
+    <!-- Ubicación y Cotización -->
+    <section id="ubicacion">
+      <div class="container split-grid">
+        <div>
+          <div class="eyebrow">Ubicación y bodega</div>
+          <h2 class="section-title">Ubicación y atención comercial</h2>
+          <p class="section-subtitle" style="margin-bottom: 18px;">
+            Encuéntranos en San Joaquín para compra de cajas recicladas o venta de excedentes.
+          </p>
+
+          <div class="gallery-grid">
+            <img src="Trabajando.jpg" alt="Equipo trabajando en bodega de Cajas René Gómez" onclick="abrirLightbox('Operación en bodega', 'Equipo trabajando en San Joaquín · Trabajando.jpg')">
+            <img src="Bodega_trabajadores.jpg" alt="Operación y selección de cajas en San Joaquín" onclick="abrirLightbox('Selección de cajas', 'Clasificación y enfajado · Bodega_trabajadores.jpg')">
+          </div>
+
+          <div class="map-embed" id="google-maps-slot">
+            <iframe
+              title="Mapa de Cajas René Gómez en San Joaquín, Santiago"
+              src="https://www.google.com/maps?q=Calle+Alcalde+Pedro+Alarcon+425,+San+Joaquin,+Santiago,+Chile&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+
+          <div class="card">
+            <div class="info-row">
+              <span class="info-label">Dirección</span>
+              <span class="info-value" id="address-text">Calle Alcalde Pedro Alarcón 425, San Joaquín, Santiago</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Teléfono directo</span>
+              <span class="info-value"><a href="tel:+5625124451" style="text-decoration: none;">(2) 5124451</a></span>
+            </div>
+            <div class="contact-actions">
+              <a href="tel:+5625124451" class="btn btn-primary btn-sm" data-track="llamada_ubicacion">Llamar ahora</a>
+              <a href="https://www.google.com/maps/search/?api=1&query=Calle+Alcalde+Pedro+Alarcon+425,+San+Joaquin,+Santiago,+Chile" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Abrir en Google Maps</a>
+              <button type="button" class="btn btn-outline btn-sm" id="copy-address-btn">Copiar dirección</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-card" id="cotizar">
+          <h3>Cotizar compra o venta de cajas</h3>
+          <p>Indícanos si deseas comprar cajas recicladas o vendernos tu stock disponible. Se generará un resumen inmediato en pantalla.</p>
+          <form id="quote-form">
+            <div class="field-row">
+              <div class="field">
+                <label for="name">Nombre o empresa</label>
+                <input type="text" id="name" name="name" placeholder="Ej.: Comercial Pérez Ltda." required>
+              </div>
+              <div class="field">
+                <label for="phone">Teléfono de contacto</label>
+                <input type="tel" id="phone" name="phone" placeholder="Ej.: +56 9 1234 5678" required>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="type">Tipo de solicitud</label>
+                <select id="type" name="type">
+                  <option value="Compra de cajas recicladas">Quiero comprar cajas recicladas</option>
+                  <option value="Venta de excedentes en buen estado">Quiero vender cajas en buen estado</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="model">Modelo de interés</label>
+                <select id="model" name="model">
+                  <option value="Caja Estándar Canal Simple (A1)">Caja Estándar Canal Simple (A1)</option>
+                  <option value="Caja Reforzada Doble Pared">Caja Reforzada Doble Pared</option>
+                  <option value="Caja Autoarmable para Envíos">Caja Autoarmable para Envíos</option>
+                  <option value="Caja Industrial con Separadores">Caja Industrial con Separadores</option>
+                  <option value="Lote mixto / Otra medida">Lote mixto / Otra medida</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="seller-fields" id="sellerFields">
+              <div class="field-row">
+                <div class="field" style="margin-bottom: 0;">
+                  <label for="sellerComuna">Comuna de retiro</label>
+                  <input type="text" id="sellerComuna" placeholder="Ej.: San Joaquín, Ñuñoa, Cerrillos">
+                </div>
+                <div class="field" style="margin-bottom: 0;">
+                  <label for="sellerEstado">Estado del lote</label>
+                  <select id="sellerEstado">
+                    <option value="Desarmadas y enfajadas">Desarmadas y enfajadas</option>
+                    <option value="Armadas / en pila">Armadas / en pila</option>
+                    <option value="Mixto (revisar en terreno)">Mixto (revisar en terreno)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="size">Medidas estimadas (L × A × H cm)</label>
+                <input type="text" id="size" name="size" placeholder="Ej.: 40 × 30 × 30">
+              </div>
+              <div class="field">
+                <label for="qty">Cantidad aproximada</label>
+                <input type="number" id="qty" name="qty" min="1" placeholder="Ej.: 50">
+              </div>
+            </div>
+            <div class="field">
+              <label for="notes">Detalles adicionales</label>
+              <textarea id="notes" name="notes" rows="3" placeholder="Estado, retiro, frecuencia o resistencia requerida..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Generar solicitud</button>
+          </form>
+
+          <div id="resumenBox" class="summary-box">
+            <h4>Resumen de solicitud generado</h4>
+            <pre id="resumenTexto"></pre>
+          </div>
+          <div id="whatsappActions" style="display: none; margin-top: 12px; gap: 10px; flex-wrap: wrap;">
+            <a id="btnWhatsApp" href="https://wa.me/56928087827" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="background-color: #25D366; color: #ffffff;" data-track="whatsapp_resumen">Enviar por WhatsApp</a>
+            <button type="button" id="btnCopiarResumen" class="btn btn-outline">Copiar resumen</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-title">Cajas René Gómez</div>
+          <p>Compra y venta de cajas de cartón recicladas en San Joaquín, Santiago. Retiro y atención directa en bodega.</p>
+        </div>
+        <div>
+          <div class="footer-title">Navegación</div>
+          <ul class="footer-links">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#servicio">Compra y Venta</a></li>
+            <li><a href="#fundador">Fundador</a></li>
+            <li><a href="#catalogo">Catálogo</a></li>
+            <li><a href="#ubicacion">Ubicación</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-title">Contacto</div>
+          <ul class="footer-links">
+            <li>Calle Alcalde Pedro Alarcón 425, San Joaquín</li>
+            <li>Teléfono: <a href="tel:+5625124451">(2) 5124451</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Cajas René Gómez. Todos los derechos reservados.</span>
+        <span>Compra y venta de cajas recicladas · Santiago, Chile</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="cerrarLightbox(event)">
+    <div class="lightbox-box">
+      <button type="button" class="lightbox-close" onclick="cerrarLightbox(event, true)">Cerrar</button>
+      <h3 id="lbTitle" style="margin-bottom: 8px; color: var(--graphite-dark);"></h3>
+      <p id="lbDesc" style="color: var(--text-soft);"></p>
+    </div>
+  </div>
+
+  <!-- Flotantes en toda la página -->
+  <div class="floating-stack" aria-label="Accesos rápidos flotantes">
+    <a href="#inicio" class="floating-fab floating-fab--top" aria-label="Volver arriba">↑ Arriba</a>
+    <a href="https://wa.me/56928087827?utm_source=web_cajas_rg&utm_medium=floating_fab&text=Hola%2C%20quiero%20consultar%20por%20cajas%20en%20Cajas%20Ren%C3%A9%20G%C3%B3mez." target="_blank" rel="noopener noreferrer" aria-label="Consultar por WhatsApp" class="floating-fab floating-fab--wa" data-track="whatsapp_flotante">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M20.52 3.48A11.82 11.82 0 0 0 12.07 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.33-1.66a11.88 11.88 0 0 0 5.74 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.46-8.42zM12.08 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.85 9.85 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.89-9.89 9.89zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5s1.07 2.9 1.22 3.1c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+      </svg>
+      <span>WhatsApp</span>
+    </a>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = '56928087827';
+
+    // Tracking liviano compatible con dataLayer / gtag si existen
+    function trackEvent(name, params) {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push(Object.assign({ event: name }, params || {}));
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', name, params || {});
+      }
+    }
+
+    document.querySelectorAll('[data-track]').forEach(function(el) {
+      el.addEventListener('click', function() {
+        trackEvent('cta_click', { label: el.getAttribute('data-track') });
+      });
+    });
+
+    // Alternar campos específicos para venta de excedentes
+    var typeSelect = document.getElementById('type');
+    var sellerFields = document.getElementById('sellerFields');
+    function syncSellerFields() {
+      if (!typeSelect || !sellerFields) return;
+      sellerFields.style.display = typeSelect.value.indexOf('Venta') === 0 ? 'block' : 'none';
+    }
+    if (typeSelect) {
+      typeSelect.addEventListener('change', syncSellerFields);
+      syncSellerFields();
+    }
+
+    // Filtro por uso en catálogo
+    document.querySelectorAll('.filter-chip').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.filter-chip').forEach(function(b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        var filter = btn.getAttribute('data-filter');
+        document.querySelectorAll('.box-card').forEach(function(card) {
+          card.style.display = (filter === 'all' || card.getAttribute('data-use') === filter) ? '' : 'none';
+        });
+      });
+    });
+
+    // Galería interactiva por tarjeta
+    function cambiarVista(galleryId, label, btn) {
+      var stage = document.querySelector('[data-gallery="' + galleryId + '"]');
+      if (stage) {
+        var titleEl = stage.querySelector('.photo-placeholder-title');
+        if (titleEl) titleEl.textContent = label;
+      }
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll('.thumb-btn').forEach(function(t) { t.classList.remove('active'); });
+        btn.classList.add('active');
+      }
+    }
+
+    // Lightbox
+    function abrirLightbox(title, desc) {
+      document.getElementById('lbTitle').textContent = title;
+      document.getElementById('lbDesc').textContent = desc;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function cerrarLightbox(e, force) {
+      if (force || e.target.id === 'lightbox') {
+        document.getElementById('lightbox').classList.remove('open');
+      }
+    }
+
+    function cotizarModelo(modelo, medida) {
+      document.getElementById('type').value = 'Compra de cajas recicladas';
+      syncSellerFields();
+      document.getElementById('model').value = modelo;
+      if (medida) document.getElementById('size').value = medida;
+      document.getElementById('cotizar').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(function() { document.getElementById('qty').focus(); }, 400);
+    }
+
+    function seleccionarPack(packName, modelo, qty) {
+      document.getElementById('type').value = 'Compra de cajas recicladas';
+      syncSellerFields();
+      document.getElementById('model').value = modelo;
+      document.getElementById('qty').value = qty;
+      document.getElementById('notes').value = 'Solicitud de pack: ' + packName + '.';
+      document.getElementById('cotizar').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function venderExcedentes() {
+      document.getElementById('type').value = 'Venta de excedentes en buen estado';
+      syncSellerFields();
+      document.getElementById('model').value = 'Lote mixto / Otra medida';
+      if (!document.getElementById('notes').value) {
+        document.getElementById('notes').value = 'Me interesa vender excedentes de cajas / cartón en buen estado.';
+      }
+      document.getElementById('cotizar').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    var copyBtn = document.getElementById('copy-address-btn');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function() {
+        var addr = document.getElementById('address-text').textContent.trim();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(addr).then(function() {
+            copyBtn.textContent = 'Dirección copiada';
+            setTimeout(function() { copyBtn.textContent = 'Copiar dirección'; }, 2200);
+          });
+        }
+      });
+    }
+
+    var form = document.getElementById('quote-form');
+    var resumenBox = document.getElementById('resumenBox');
+    var resumenTexto = document.getElementById('resumenTexto');
+
+    if (form && resumenBox && resumenTexto) {
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        var nombre = document.getElementById('name').value.trim();
+        var telefono = document.getElementById('phone').value.trim();
+        var tipo = document.getElementById('type').value;
+        var modelo = document.getElementById('model').value;
+        var medidas = document.getElementById('size').value.trim() || 'Por definir';
+        var cantidad = document.getElementById('qty').value.trim() || 'Por definir';
+        var notas = document.getElementById('notes').value.trim() || 'Sin observaciones adicionales';
+        var comuna = document.getElementById('sellerComuna').value.trim();
+        var estado = document.getElementById('sellerEstado').value;
+        var fecha = new Date().toLocaleString('es-CL');
+
+        var extraVenta = tipo.indexOf('Venta') === 0
+          ? 'Comuna de retiro: ' + (comuna || 'Por definir') + '\nEstado del lote: ' + estado + '\n'
+          : '';
+
+        resumenTexto.textContent =
+          'SOLICITUD DE COTIZACIÓN - CAJAS RENÉ GÓMEZ\n' +
+          'Fecha: ' + fecha + '\n' +
+          'Nombre o empresa: ' + nombre + '\n' +
+          'Teléfono de contacto: ' + telefono + '\n' +
+          'Tipo de solicitud: ' + tipo + '\n' +
+          extraVenta +
+          'Modelo: ' + modelo + '\n' +
+          'Medidas estimadas: ' + medidas + '\n' +
+          'Cantidad aproximada: ' + cantidad + '\n\n' +
+          'Detalles adicionales:\n' + notas + '\n\n' +
+          'Contacto directo: (2) 5124451 · Calle Alcalde Pedro Alarcón 425, San Joaquín';
+
+        resumenBox.style.display = 'block';
+        var whatsappActions = document.getElementById('whatsappActions');
+        var btnWa = document.getElementById('btnWhatsApp');
+        var btnCopiarResumen = document.getElementById('btnCopiarResumen');
+        if (btnWa) {
+          btnWa.href = 'https://wa.me/' + WHATSAPP_NUMBER + '?utm_source=web_cajas_rg&utm_medium=quote_form&text=' + encodeURIComponent(resumenTexto.textContent);
+        }
+        if (whatsappActions) whatsappActions.style.display = 'flex';
+        if (btnCopiarResumen && !btnCopiarResumen.dataset.bound) {
+          btnCopiarResumen.dataset.bound = 'true';
+          btnCopiarResumen.addEventListener('click', function() {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(resumenTexto.textContent).then(function() {
+                btnCopiarResumen.textContent = 'Resumen copiado';
+                setTimeout(function() { btnCopiarResumen.textContent = 'Copiar resumen'; }, 2200);
+              });
+            }
+          });
+        }
+        trackEvent('cotizacion_generada', { tipo: tipo, modelo: modelo });
+        resumenBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+    }
+  </script>
+</body>
+</html>
+
